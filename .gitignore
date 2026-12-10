@@ -1,0 +1,12 @@
+# data & large artifacts (GitHub 100 MB limit) -> link via Drive / Hugging Face instead
+data/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.zip
+# python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

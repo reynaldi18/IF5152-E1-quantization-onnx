@@ -1,0 +1,12 @@
+# Versions used to develop/smoke-test this repo (CPU). On Colab keep the pre-installed
+# CUDA build of torch/torchvision; the exact versions of the graded run are recorded in
+# results/pip_freeze.txt and results/<arch>/env.json -> update the two torch lines to match.
+torch==2.15.0
+torchvision==0.29.2
+onnx==1.23.2
+onnxruntime==1.29.0
+onnxscript==0.7.2
+numpy==2.5.3
+pandas==3.0.5
+matplotlib==3.11.2
+tabulate==0.10.0
