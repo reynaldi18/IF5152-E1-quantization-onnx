@@ -1,0 +1,23 @@
+{
+  "arch": "mobilenet_v2",
+  "epochs": 20,
+  "batch_size": 256,
+  "lr": 0.1,
+  "qat_epochs": 5,
+  "qat_lr": 0.001,
+  "qat_batch_size": 128,
+  "calib_sizes": [
+    64,
+    256,
+    1024,
+    4096
+  ],
+  "calib_default": 1024,
+  "seed": 42,
+  "bench_iters": 50,
+  "bench_warmup": 10,
+  "bench_batches": [
+    1,
+    32
+  ]
+}

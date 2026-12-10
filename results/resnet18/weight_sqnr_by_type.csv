@@ -1,0 +1,3 @@
+type,range_ratio_max_min,sqnr_per_tensor_db,sqnr_per_channel_db
+Conv2d,1.90,38.72,41.83
+Linear,1.76,39.28,41.70

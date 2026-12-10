@@ -1,0 +1,10 @@
+variant,backend,top1,size_mb,lat_b1_t1_ms,lat_b1_t2_ms,lat_b32_t1_ms,lat_b32_t2_ms,speedup_b1_t1,speedup_b1_t2,speedup_b32_t1,speedup_b32_t2,compression
+FP32,pytorch,90.93,9.19,15.10,17.12,238.35,206.93,1.00,1.00,1.00,1.00,1.00
+INT8 PTQ (per-channel),pytorch,90.94,2.66,7.21,21.23,99.56,88.83,2.09,0.81,2.39,2.33,3.45
+INT8 QAT,pytorch,90.94,2.66,6.97,8.40,100.56,92.77,2.17,2.04,2.37,2.23,3.45
+FP32,onnxruntime,90.93,8.90,2.31,2.34,72.48,152.39,1.00,1.00,1.00,1.00,1.00
+INT8 PTQ ORT S8S8,onnxruntime,89.87,2.61,3.62,4.08,141.03,93.78,0.64,0.57,0.51,1.62,3.41
+INT8 PTQ ORT U8S8,onnxruntime,89.76,2.61,2.39,2.57,67.66,64.35,0.97,0.91,1.07,2.37,3.41
+INT8 PTQ torch->ONNX,onnxruntime,90.78,2.59,2.32,2.47,66.71,108.33,1.00,0.94,1.09,1.41,3.44
+INT8 QAT torch->ONNX,onnxruntime,90.93,2.59,3.38,4.76,91.04,62.83,0.69,0.49,0.80,2.43,3.44
+INT8 QAT fake-quant->ONNX (fixed),onnxruntime,90.88,9.49,14.11,14.98,365.18,355.05,0.16,0.16,0.20,0.43,0.94

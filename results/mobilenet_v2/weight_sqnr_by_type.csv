@@ -1,0 +1,4 @@
+type,range_ratio_max_min,sqnr_per_tensor_db,sqnr_per_channel_db
+Conv2d,2.37,40.06,43.65
+Linear,1.21,42.28,43.12
+depthwise,3.84,42.94,48.28

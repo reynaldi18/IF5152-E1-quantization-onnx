@@ -1,0 +1,5 @@
+Setting,Paper top-1 (MobileNet-v2 1.0 224 (ImageNet)),Paper Δ vs FP,"Ours top-1 (mobilenet_v2, CIFAR-10)",Ours Δ vs FP
+FP32,71.90,0.00,90.93,0.00
+INT8 PTQ per-layer/per-tensor,0.10,-71.80,90.71,-0.22
+INT8 PTQ per-channel,69.80,-2.10,90.94,0.01
+INT8 QAT per-channel,71.10,-0.80,90.94,0.01

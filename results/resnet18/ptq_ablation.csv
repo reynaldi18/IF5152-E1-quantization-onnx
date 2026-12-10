@@ -1,0 +1,7 @@
+scheme,calib_images,top1,drop_vs_fp32,top1_agreement_pct,logit_sqnr_db
+per_channel,64,92.48,-0.06,99.45,32.41
+per_channel,256,92.51,-0.09,99.30,32.00
+per_channel,1024,92.40,0.02,99.55,32.28
+per_channel,4096,92.46,-0.04,99.65,31.74
+per_channel_mm,1024,92.46,-0.04,99.10,30.39
+per_tensor,1024,92.52,-0.10,99.30,29.92

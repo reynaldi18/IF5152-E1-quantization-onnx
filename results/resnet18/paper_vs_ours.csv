@@ -1,0 +1,5 @@
+Setting,Paper top-1 (ResNet-v1-50 (ImageNet)),Paper Δ vs FP,"Ours top-1 (resnet18, CIFAR-10)",Ours Δ vs FP
+FP32,75.20,0.00,92.42,0.00
+INT8 PTQ per-layer/per-tensor,75.00,-0.20,92.52,0.10
+INT8 PTQ per-channel,75.10,-0.10,92.40,-0.02
+INT8 QAT per-channel,75.00,-0.20,92.49,0.07

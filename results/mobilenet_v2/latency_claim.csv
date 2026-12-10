@@ -1,0 +1,6 @@
+Setting,FP32 ms,INT8 ms,Speed-up
+"Paper MobileNet-v2, Pixel-2 1 core (TFLite)",105.00,63.00,1.67
+"Ours PyTorch x86 (fbgemm), b=1, 1 thread",15.10,7.21,2.09
+"Ours ORT INT8 PTQ ORT U8S8, b=1, 1 thread",2.31,2.39,0.97
+"Ours ORT INT8 PTQ ORT S8S8, b=1, 1 thread",2.31,3.62,0.64
+"Ours ORT INT8 PTQ torch->ONNX, b=1, 1 thread",2.31,2.32,1.00

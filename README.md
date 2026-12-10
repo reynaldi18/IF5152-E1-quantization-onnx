@@ -28,7 +28,7 @@ src/e1/
   plots.py         # figures -> results/figures/
   report_tables.py # results -> results/report_tables.md (paper vs ours tables)
 scripts/run_e1.py  # CLI reproduction of the whole pipeline
-results/           # CSV/JSON/figures from the graded run (small, committed)
+results/           # CSV/JSON/figures from the graded Colab run (small, committed)
 report.md          # Reproducibility & failure-analysis report
 ```
 
@@ -53,6 +53,26 @@ python scripts/run_e1.py --fake-data --epochs 1 --qat-epochs 1 --bench-iters 5 -
 ```
 
 **Determinism:** the seed is fixed (`--seed 42`), cuDNN runs in deterministic mode, and the DataLoader/calibration subsets are seeded. CPU latency numbers depend on the host CPU. Check `results/<arch>/env.json`, which records the CPU model, core count, and the AVX512-VNNI flag.
+
+## Results
+
+Headline numbers on CIFAR-10. Full tables are in `results/report_tables.md`; the analysis is in `report.md`.
+
+| | ResNet-18 | MobileNetV2 |
+|---|---|---|
+| FP32 top-1 | 92.42% | 90.93% |
+| INT8 PTQ per-channel / per-tensor | 92.40% / 92.52% | 90.94% / 90.71% |
+| INT8 QAT | 92.49% | 90.94% |
+| Size FP32 → INT8 | 44.8 → 11.3 MB (3.96×) | 9.2 → 2.7 MB (3.45×) |
+| CPU speed-up INT8 vs FP32 (PyTorch, b=1, 1 thread) | 1.92× | 2.09× |
+
+**About `results/`:** the Colab runtime was reset before the original `results/` folder was zipped. Every file was therefore recovered from the outputs saved in the executed notebook:
+
+- CSV tables were re-parsed from the rendered Markdown tables (2-decimal precision).
+- Figures were extracted from the embedded PNGs.
+- `env.json` and the training logs were taken from the printed cell output.
+
+Per-layer SQNR values are available as figures and per-type medians only.
 
 ## Weights
 

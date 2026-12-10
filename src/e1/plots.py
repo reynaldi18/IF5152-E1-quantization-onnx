@@ -36,7 +36,7 @@ def make_all(results_dir: str, archs: list[str]) -> list[str]:
         if os.path.exists(p):
             df = pd.read_csv(p)
             pc = df[df.scheme == "per_channel"]
-            fig, ax = plt.subplots(figsize=(5, 3.4))
+            fig, ax = plt.subplots(figsize=(7, 3.4))
             ax.plot(pc.calib_images, pc.top1, "o-", label="per-channel (histogram act.)")
             for s, m in [("per_channel_mm", "^"), ("per_tensor", "x")]:
                 sub = df[df.scheme == s]
@@ -46,7 +46,8 @@ def make_all(results_dir: str, archs: list[str]) -> list[str]:
             if fp is not None and len(fp):
                 ax.axhline(fp.values[0], ls="--", c="gray", label="FP32")
             ax.set_xscale("log"); ax.set_xlabel("# calibration images"); ax.set_ylabel("top-1 (%)")
-            ax.set_title(f"{arch}: PTQ calibration ablation"); ax.legend(fontsize=7); ax.grid(alpha=.3)
+            ax.set_title(f"{arch}: PTQ calibration ablation"); ax.grid(alpha=.3)
+            ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0))  # outside: never hides points
             f = os.path.join(fig_dir, f"{arch}_ptq_ablation.png")
             fig.tight_layout(); fig.savefig(f, dpi=160); plt.close(fig); saved.append(f)
         # 3) QAT curve
@@ -80,10 +81,11 @@ def make_all(results_dir: str, archs: list[str]) -> list[str]:
         p = os.path.join(d, "summary.csv")
         if os.path.exists(p):
             df = pd.read_csv(p)
-            fig, ax = plt.subplots(figsize=(6, 3.2))
-            labels = [f"{v}\n[{b[:4]}]" for v, b in zip(df.variant, df.backend)]
-            ax.bar(range(len(df)), df.size_mb)
-            ax.set_xticks(range(len(df))); ax.set_xticklabels(labels, fontsize=6)
+            fig, ax = plt.subplots(figsize=(7, 4.2))
+            labels = [f"{v} [{'PT' if b == 'pytorch' else 'ORT'}]" for v, b in zip(df.variant, df.backend)]
+            bars = ax.bar(range(len(df)), df.size_mb)
+            ax.bar_label(bars, fmt="%.1f", fontsize=7)
+            ax.set_xticks(range(len(df))); ax.set_xticklabels(labels, fontsize=7, rotation=35, ha="right")
             ax.set_ylabel("model size (MB)"); ax.set_title(f"{arch}: serialized size")
             f = os.path.join(fig_dir, f"{arch}_size.png")
             fig.tight_layout(); fig.savefig(f, dpi=160); plt.close(fig); saved.append(f)

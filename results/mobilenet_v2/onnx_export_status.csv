@@ -1,0 +1,9 @@
+artifact,export ok,ORT load ok,error
+fp32,True,,
+INT8 PTQ ORT S8S8,True,,
+INT8 PTQ ORT U8S8,True,,
+INT8 PTQ torch->ONNX,True,True,
+INT8 QAT torch->ONNX,True,True,
+qat_fakequant_raw,True,True,
+qat_fakequant_fixed,True,True,
+qat_fused_op_v1,False,,"{'torchscript': ""UnsupportedOperatorError: Exporting the operator 'aten::fused_moving_avg_obs_fake_quant' to ONNX opset version 17 is not supported"", 'dynamo':"
