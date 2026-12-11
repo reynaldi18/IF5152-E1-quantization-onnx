@@ -76,7 +76,7 @@ Per-layer SQNR values are available as figures and per-type medians only.
 
 ## Weights
 
-Checkpoints and ONNX files are not committed because of GitHub's 100 MB limit. They are here: `TODO: Google Drive / Hugging Face link`.
+Checkpoints and ONNX files are not committed because of GitHub's 100 MB limit. They are on Google Drive: https://drive.google.com/drive/folders/1tvf4FUo6-NEf5Q4jq4S2Hb-SYlnoUrgw?usp=sharing (`<arch>_fp32.pth`, `<arch>_qat_int8.pth`, and the `<arch>_onnx/` folders with all exported ONNX models).
 
 ## AI-tool usage
 
