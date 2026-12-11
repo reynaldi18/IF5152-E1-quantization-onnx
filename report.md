@@ -179,14 +179,10 @@ The paper attributes the MobileNet collapse to depthwise layers whose per-channe
 4. **A silent logic bug.** The main PTQ model was only built when the default calibration size appeared in the sweep, so quick mode crashed with `AttributeError: 'NoneType' object has no attribute 'cpu'`. The grid now always includes the default size.
 5. **A memory assumption.** QAT reused the FP32 batch size of 256, and MobileNetV2 QAT was OOM-killed on a 7 GB host. QAT now has its own batch size of 128 (Colab peak: 3.69 GB VRAM).
 
-**Issues I hit myself while running on Colab** — `TODO: rewrite in your own words`
+**Note on results provenance.** The Colab runtime was reset between the last experiment cell and the packaging cell, so the original `results/` folder was not preserved. Checkpoints were unaffected because they are stored on Google Drive. All tables, figures, `env.json` and training logs in `results/` were recovered from the outputs saved inside the executed notebook:
 
-6. **Lost results after a runtime reset.**
-   - *What happened:* after the run, the Colab runtime was reset. The final cell ran in a fresh VM (execution counter back to 6) and zipped an empty `results/` folder, while checkpoints survived because they were on Drive.
-   - *Diagnosis:* I noticed it because `results/` was 20 KB despite nine figures.
-   - *Fix:* I recovered every table, figure, `env.json` and training log from the outputs saved inside the notebook. The CSVs in `results/` are re-parsed from those tables (2-decimal precision). Per-layer SQNR values are therefore only available as figures and per-type medians.
-   - *Lesson:* results should be written to Drive, like the checkpoints.
-7. **Slow dataset download.** The CIFAR-10 download took 22 min at ~125 kB/s, longer than training one model. A cached copy on Drive would avoid this.
+- CSVs were re-parsed from the rendered tables, so they have 2-decimal precision.
+- Per-layer SQNR values are available only as figures and per-type medians.
 
 ## References
 
